@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" fill="none">
+  <rect width="1000" height="420" fill="#F3F4F6"/>
+  <rect x="190" y="24" width="620" height="372" rx="12" fill="#FFFFFF"/>
+  <text x="500" y="84" text-anchor="middle" fill="#1F2937" font-family="Arial, sans-serif" font-size="32" font-weight="700">Welcome Back</text>
+  <path d="M265 105H735" stroke="#E5E7EB" stroke-width="2"/>
+
+  <text x="280" y="146" fill="#374151" font-family="Arial, sans-serif" font-size="16" font-weight="600">Email Address</text>
+  <rect x="280" y="160" width="440" height="48" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+  <circle cx="302" cy="184" r="8" stroke="#6B7280" stroke-width="2"/>
+  <path d="M294 180L302 186L310 180" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="326" y="190" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="15">your.email@example.com</text>
+
+  <text x="280" y="245" fill="#374151" font-family="Arial, sans-serif" font-size="16" font-weight="600">Password</text>
+  <rect x="280" y="259" width="440" height="48" rx="6" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+  <rect x="296" y="279" width="13" height="12" rx="2" stroke="#6B7280" stroke-width="2"/>
+  <path d="M299 279V275C299 270 306 270 306 275V279" stroke="#6B7280" stroke-width="2"/>
+  <text x="326" y="289" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="15">Enter Your Password</text>
+
+  <rect x="280" y="326" width="440" height="48" rx="6" fill="#EF4444"/>
+  <text x="500" y="356" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="600">Sign In</text>
+</svg>
