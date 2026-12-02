@@ -43,6 +43,15 @@ const projects = [
 
 const clientProjects = [
   {
+    title: "ClinicSaathi",
+    description:
+      "A smart clinic web platform focused on making clinic visits and patient care simpler through a modern, patient-friendly experience.",
+    tech: [],
+    highlights: ["Smart Clinic Platform", "Patient-Focused Experience", "Responsive Design"],
+    liveUrl: "https://clinic-saathi-deployed1.vercel.app/",
+    githubUrl: undefined,
+  },
+  {
     title: "MediCare Pharmacy",
     description:
       "A modern and responsive online medical store with medicine catalogs, healthcare products, prescription uploads, premium UI design, and smooth animations.",
@@ -200,24 +209,28 @@ export default function Projects() {
                       </Badge>
                     ))}
                   </div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {project.tech.map((technology) => (
-                      <Badge key={technology} variant="outline" className="text-xs font-normal">
-                        {technology}
-                      </Badge>
-                    ))}
-                  </div>
+                  {project.tech.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {project.tech.map((technology) => (
+                        <Badge key={technology} variant="outline" className="text-xs font-normal">
+                          {technology}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-2">
                     <Button asChild variant="outline" size="sm" className="gap-2">
                       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="h-3 w-3" /> View Project
                       </a>
                     </Button>
-                    <Button asChild variant="outline" size="sm" className="gap-2">
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                        <Github className="h-3 w-3" /> GitHub
-                      </a>
-                    </Button>
+                    {project.githubUrl && (
+                      <Button asChild variant="outline" size="sm" className="gap-2">
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                          <Github className="h-3 w-3" /> GitHub
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>

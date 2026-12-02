@@ -17,16 +17,21 @@ export default function Experience() {
 
         <div className="space-y-8">
           {/* Experience */}
-          <div className="bg-card border border-border rounded-xl p-6 md:p-8">
+          <div
+            className={`group rounded-xl border border-primary/20 bg-gradient-to-br from-card to-primary/[0.04] p-6 transition-all duration-700 hover:-translate-y-1 hover:border-primary/45 hover:shadow-lg hover:shadow-primary/10 motion-reduce:transition-none md:p-8 ${
+              visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+            }`}
+            style={{ transitionDelay: visible ? "100ms" : "0ms" }}
+          >
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 ring-1 ring-primary/20 transition-transform duration-300 group-hover:scale-105">
                 <Briefcase className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-foreground">Web Development Intern</h3>
                 <p className="text-primary font-medium text-sm">AD Infocom Systems • Remote</p>
                 <p className="text-muted-foreground text-xs mt-1 mb-3">June 2025 – August 2025</p>
-                <ul className="text-muted-foreground text-sm space-y-2 list-disc list-inside">
+                <ul className="text-muted-foreground marker:text-primary text-sm space-y-2 list-disc list-inside">
                   <li>Developed and maintained responsive web applications using React and Tailwind CSS</li>
                   <li>Collaborated with the team to implement RESTful APIs and database integrations</li>
                   <li>Gained hands-on experience with Git workflows and agile development practices</li>
@@ -36,9 +41,14 @@ export default function Experience() {
           </div>
 
           {/* Education */}
-          <div className="bg-card border border-border rounded-xl p-6 md:p-8">
+          <div
+            className={`group rounded-xl border border-accent/20 bg-gradient-to-br from-card to-accent/[0.05] p-6 transition-all duration-700 hover:-translate-y-1 hover:border-accent/45 hover:shadow-lg hover:shadow-accent/10 motion-reduce:transition-none md:p-8 ${
+              visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+            }`}
+            style={{ transitionDelay: visible ? "280ms" : "0ms" }}
+          >
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent/20 to-accent/5 ring-1 ring-accent/20 transition-transform duration-300 group-hover:scale-105">
                 <GraduationCap className="h-6 w-6 text-accent" />
               </div>
               <div>
@@ -47,7 +57,7 @@ export default function Experience() {
                 <p className="text-muted-foreground text-xs mt-1 mb-3">2022 – 2026 • CGPA: 7.72</p>
                 <div className="flex flex-wrap gap-2">
                   {["DSA", "Operating Systems", "DBMS", "Computer Networks", "Software Engineering"].map((c) => (
-                    <span key={c} className="text-xs bg-secondary text-muted-foreground px-2.5 py-1 rounded-full">
+                    <span key={c} className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-xs text-accent">
                       {c}
                     </span>
                   ))}

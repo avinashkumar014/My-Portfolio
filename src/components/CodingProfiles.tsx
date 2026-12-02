@@ -2,10 +2,10 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Github, Linkedin, Code2, BookOpen } from "lucide-react";
 
 const profiles = [
-  { icon: Github, label: "GitHub", href: "https://github.com/avinashkumar014", color: "hover:border-foreground" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/avinash-kumar-0a1795262/", color: "hover:border-primary" },
-  { icon: Code2, label: "LeetCode", href: "https://leetcode.com/u/Avinashkumar45_45/", color: "hover:border-yellow-500" },
-  { icon: BookOpen, label: "GeeksforGeeks", href: "https://www.geeksforgeeks.org/profile/avinashkul78q?tab=activity", color: "hover:border-green-500" },
+  { icon: Github, label: "GitHub", href: "https://github.com/avinashkumar014", color: "hover:border-foreground", iconColor: "text-[#181717] dark:text-white" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/avinash-kumar-0a1795262/", color: "hover:border-[#0A66C2]", iconColor: "text-[#0A66C2]" },
+  { icon: Code2, label: "LeetCode", href: "https://leetcode.com/u/Avinashkumar45_45/", color: "hover:border-[#FFA116]", iconColor: "text-[#E58A00]" },
+  { icon: BookOpen, label: "GeeksforGeeks", href: "https://www.geeksforgeeks.org/profile/avinashkul78q?tab=activity", color: "hover:border-[#2F8D46]", iconColor: "text-[#2F8D46]" },
 ];
 
 export default function CodingProfiles() {
@@ -31,7 +31,7 @@ export default function CodingProfiles() {
               rel="noopener noreferrer"
               className={`bg-card border border-border rounded-xl p-6 text-center transition-all ${p.color} hover:shadow-lg group`}
             >
-              <p.icon className="h-8 w-8 mx-auto mb-3 text-muted-foreground group-hover:text-foreground transition-colors" />
+              <p.icon className={`h-8 w-8 mx-auto mb-3 transition-transform group-hover:scale-110 ${p.iconColor}`} />
               <p className="font-medium text-sm text-foreground">{p.label}</p>
             </a>
           ))}

@@ -9,6 +9,7 @@ import {
   Send,
   Github,
   Linkedin,
+  MessageCircle,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from "@emailjs/browser";
@@ -157,6 +158,17 @@ export default function Contact() {
                 className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
               >
                 <Linkedin className="h-5 w-5" />
+              </a>
+
+              {/* WhatsApp */}
+              <a
+                href="https://wa.me/919696528620"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+              >
+                <MessageCircle className="h-5 w-5" />
               </a>
 
             </div>
