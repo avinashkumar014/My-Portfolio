@@ -43,6 +43,15 @@ const projects = [
 
 const clientProjects = [
   {
+    title: "Samadhan Patra Foundation",
+    description:
+      "A nonprofit organization website representing a Section 8 foundation working across education, sustainable development, farmer welfare, and community empowerment.",
+    tech: ["React.js", "Responsive UI", "Nonprofit Website"],
+    highlights: ["Education Initiatives", "Community Empowerment", "Farmer Welfare"],
+    liveUrl: "https://samadhan-patra-foundation.vercel.app/",
+    githubUrl: "https://github.com/avinashkumar014/samadhan-patra-foundation",
+  },
+  {
     title: "ClinicSaathi",
     description:
       "A smart clinic web platform focused on making clinic visits and patient care simpler through a modern, patient-friendly experience.",

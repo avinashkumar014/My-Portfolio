@@ -33,15 +33,19 @@ export default function Achievements() {
         </h2>
         <div className="w-16 h-1 bg-primary mx-auto rounded-full mb-12" />
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {achievements.map((a) => (
-            <div key={a.title} className="bg-card border border-border rounded-xl p-6 text-center hover:border-primary/50 transition-colors">
-              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <a.icon className="h-7 w-7 text-primary" />
+        <div className="grid gap-6 md:grid-cols-3">
+          {achievements.map((achievement, index) => (
+            <article
+              key={achievement.title}
+              className={`achievement-card ${visible ? "achievement-card-visible" : ""}`}
+              style={{ transitionDelay: visible ? `${index * 120}ms` : "0ms" }}
+            >
+              <div className="achievement-icon">
+                <achievement.icon className="h-7 w-7" strokeWidth={1.8} />
               </div>
-              <h3 className="font-semibold text-foreground mb-2">{a.title}</h3>
-              <p className="text-muted-foreground text-sm">{a.desc}</p>
-            </div>
+              <h3>{achievement.title}</h3>
+              <p>{achievement.desc}</p>
+            </article>
           ))}
         </div>
       </div>

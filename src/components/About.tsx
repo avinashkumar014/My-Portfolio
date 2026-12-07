@@ -10,7 +10,7 @@ export default function About() {
         className={`container mx-auto max-w-6xl overflow-hidden rounded-sm bg-card shadow-[0_20px_60px_rgba(15,23,42,0.12)] transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
       >
         <div className="grid md:grid-cols-[42%_58%]">
-          <aside className="relative flex min-h-[430px] flex-col overflow-hidden bg-[#f4ece6] dark:bg-[#d9cec5] md:min-h-[620px]">
+          <aside className="relative flex min-h-[430px] flex-col overflow-hidden bg-[#f5ede3] md:min-h-[620px]">
             <div className="relative h-[215px] flex-none overflow-hidden md:h-[310px]">
               <img
                 src="/image.jpeg"
@@ -23,19 +23,12 @@ export default function About() {
                 }}
               />
             </div>
-            <div className="flex flex-1 flex-col items-center justify-center px-5 py-8 text-center text-[#17181b]">
-              <h2 className="text-2xl font-black leading-[1.08] tracking-tight md:text-3xl">
-                Avinash
-                <br />
-                Kumar
-              </h2>
-              <div className="mx-auto mt-5 h-px w-12 bg-[#17181b]/40" />
-              <p className="mt-5 text-[0.68rem] font-semibold uppercase tracking-[0.3em] leading-6 md:text-xs">
-                Software
-                <br />
-                Developer
-              </p>
-            </div>
+            <img
+              src="/premium-black-gold-reference.webp"
+              alt="Avinash Kumar - Software Developer business card"
+              className="h-[215px] w-full flex-none object-cover object-[50%_75%] md:h-[310px]"
+              loading="lazy"
+            />
           </aside>
 
           <article className="flex items-center px-7 py-12 md:px-14 lg:px-16 md:py-16">

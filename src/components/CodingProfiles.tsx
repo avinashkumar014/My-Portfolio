@@ -23,13 +23,14 @@ export default function CodingProfiles() {
         <div className="w-16 h-1 bg-primary mx-auto rounded-full mb-12" />
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {profiles.map((p) => (
+          {profiles.map((p, index) => (
             <a
               key={p.label}
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`bg-card border border-border rounded-xl p-6 text-center transition-all ${p.color} hover:shadow-lg group`}
+              className={`coding-profile-card bg-card border border-border rounded-xl p-6 text-center transition-all ${p.color} hover:shadow-lg group`}
+              style={{ animationDelay: `${index * -0.85}s` }}
             >
               <p.icon className={`h-8 w-8 mx-auto mb-3 transition-transform group-hover:scale-110 ${p.iconColor}`} />
               <p className="font-medium text-sm text-foreground">{p.label}</p>

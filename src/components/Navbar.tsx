@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Home, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { Button } from "@/components/ui/button";
 
@@ -23,53 +23,71 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <a href="#hero" onClick={() => handleClick("#hero")} className="text-xl font-bold text-gradient">
-          AK
+    <nav className="site-nav">
+      <div className="site-nav-inner">
+        <a href="#hero" onClick={() => handleClick("#hero")} className="site-brand">
+          <img className="site-brand-mark" src="/avinash-logo.png" alt="Avinash Kumar logo" />
+          <span>Avinash Kumar</span>
         </a>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-1">
-          {navLinks.map((l) => (
-            <button
-              key={l.href}
-              onClick={() => handleClick(l.href)}
-              className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-secondary"
+        <div className="site-nav-links">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => handleClick(link.href)}
+              className={`site-nav-link ${link.label === "Home" ? "site-nav-link-active" : ""}`}
             >
-              {l.label}
-            </button>
+              {link.label === "Home" && <Home size={15} fill="currentColor" />}
+              {link.label}
+            </a>
           ))}
-          <Button variant="ghost" size="icon" onClick={toggleTheme} className="ml-2">
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="site-theme-toggle"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
           </Button>
         </div>
 
-        {/* Mobile */}
-        <div className="flex md:hidden items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        <div className="site-nav-mobile">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="site-theme-toggle"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
           </Button>
-          <Button variant="ghost" size="icon" onClick={() => setOpen(!open)}>
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setOpen(!open)}
+            className="site-theme-toggle"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
           </Button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-background/95 backdrop-blur-lg border-b border-border">
-          <div className="flex flex-col px-4 py-3 gap-1">
-            {navLinks.map((l) => (
-              <button
-                key={l.href}
-                onClick={() => handleClick(l.href)}
-                className="text-left px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-md transition-colors"
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
+        <div className="site-mobile-menu">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => handleClick(link.href)}
+              className="site-mobile-link"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       )}
     </nav>
