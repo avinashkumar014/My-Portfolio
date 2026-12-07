@@ -26,7 +26,7 @@ export default function Navbar() {
     <nav className="site-nav">
       <div className="site-nav-inner">
         <a href="#hero" onClick={() => handleClick("#hero")} className="site-brand">
-          <img className="site-brand-mark" src="/avinash-logo.png" alt="Avinash Kumar logo" />
+          <img className="site-brand-mark" src="/cyberpunk-logo.png" alt="Avinash Kumar cyberpunk logo" />
           <span>Avinash Kumar</span>
         </a>
 

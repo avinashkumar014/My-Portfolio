@@ -8,6 +8,7 @@ import Experience from "@/components/Experience";
 import Achievements from "@/components/Achievements";
 import CodingProfiles from "@/components/CodingProfiles";
 import Contact from "@/components/Contact";
+import StackingGame from "@/components/StackingGame";
 import Footer from "@/components/Footer";
 
 const introSessionKey = "avinash-portfolio-intro-seen";
@@ -57,6 +58,7 @@ const Index = () => {
         <Achievements />
         <CodingProfiles />
         <Contact />
+        <StackingGame />
         <Footer />
       </div>
       {showIntro && (

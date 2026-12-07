@@ -1,7 +1,29 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import type { PointerEvent as ReactPointerEvent } from "react";
 
 export default function About() {
   const [ref, visible] = useScrollAnimation<HTMLDivElement>();
+
+  const handleCardPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    event.currentTarget.style.setProperty("--card-rotate-x", `${(0.5 - y) * 10}deg`);
+    event.currentTarget.style.setProperty("--card-rotate-y", `${(x - 0.5) * 10}deg`);
+    event.currentTarget.style.setProperty("--card-glare-x", `${x * 100}%`);
+    event.currentTarget.style.setProperty("--card-glare-y", `${y * 100}%`);
+  };
+
+  const resetCardTilt = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty("--card-rotate-x", "0deg");
+    event.currentTarget.style.setProperty("--card-rotate-y", "0deg");
+    event.currentTarget.style.setProperty("--card-glare-x", "50%");
+    event.currentTarget.style.setProperty("--card-glare-y", "50%");
+  };
 
   return (
     <section id="about" className="px-4 py-16 md:px-8 md:py-24 overflow-hidden">
@@ -10,25 +32,33 @@ export default function About() {
         className={`container mx-auto max-w-6xl overflow-hidden rounded-sm bg-card shadow-[0_20px_60px_rgba(15,23,42,0.12)] transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
       >
         <div className="grid md:grid-cols-[42%_58%]">
-          <aside className="relative flex min-h-[430px] flex-col overflow-hidden bg-[#f5ede3] md:min-h-[620px]">
-            <div className="relative h-[215px] flex-none overflow-hidden md:h-[310px]">
-              <img
-                src="/image.jpeg"
-                alt="Avinash Kumar"
-                className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
-                loading="lazy"
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = "/placeholder.svg";
-                }}
-              />
+          <aside className="about-visual-stage relative flex min-h-[430px] flex-col overflow-hidden bg-[#f5ede3] md:min-h-[620px]">
+            <div
+              className="about-visual-card"
+              onPointerMove={handleCardPointerMove}
+              onPointerLeave={resetCardTilt}
+            >
+              <div className="about-visual-photo">
+                <img
+                  src="/image.jpeg"
+                  alt="Avinash Kumar"
+                  className="h-full w-full object-cover object-[50%_38%]"
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = "/placeholder.svg";
+                  }}
+                />
+              </div>
+              <div className="about-visual-business-card">
+                <img
+                  src="/premium-black-gold-reference.webp"
+                  alt="Avinash Kumar - Software Developer business card"
+                  className="h-full w-full object-cover object-[50%_75%]"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <img
-              src="/premium-black-gold-reference.webp"
-              alt="Avinash Kumar - Software Developer business card"
-              className="h-[215px] w-full flex-none object-cover object-[50%_75%] md:h-[310px]"
-              loading="lazy"
-            />
           </aside>
 
           <article className="flex items-center px-7 py-12 md:px-14 lg:px-16 md:py-16">

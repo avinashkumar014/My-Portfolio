@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Code2 } from "lucide-react";
 
@@ -5,38 +6,26 @@ const skillGroups = [
   {
     title: "Languages",
     skills: ["Java", "C", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"],
-    icon: "{ }",
-    subtitle: "Programming Languages I Use",
   },
   {
     title: "Frameworks",
     skills: ["React", "Node.js", "Express.js", "Tailwind CSS"],
-    icon: "</>",
-    subtitle: "Modern Frameworks & Libraries",
   },
   {
     title: "Databases",
     skills: ["MongoDB", "MySQL"],
-    icon: "DB",
-    subtitle: "Data Storage & Management",
   },
   {
     title: "Core CS",
     skills: ["DSA", "OOPS", "REST APIs", "OS", "DBMS", "Computer Networks"],
-    icon: "CS",
-    subtitle: "Computer Science Fundamentals",
   },
   {
     title: "Tools",
     skills: ["Git", "GitHub", "Postman", "VS Code"],
-    icon: "TO",
-    subtitle: "Developer Productivity Tools",
   },
   {
     title: "AI Tools",
     skills: ["OpenAI API", "ChatGPT", "GitHub Copilot", "Grok", "NotebookLM"],
-    icon: "AI",
-    subtitle: "AI Assistants & Integrations",
   },
 ];
 
@@ -74,8 +63,51 @@ const skillFallbackIcons: Record<string, string> = {
   NotebookLM: "NL",
 };
 
+const skillDescriptions: Record<string, string> = {
+  Java: "Object-oriented programming for reliable application development.",
+  C: "A foundational language for understanding programming and memory.",
+  JavaScript: "The language behind interactive, dynamic web experiences.",
+  TypeScript: "Typed JavaScript for safer, more maintainable applications.",
+  HTML: "Semantic structure for accessible web pages.",
+  CSS: "Responsive layouts, visual design, and polished interfaces.",
+  SQL: "Querying and managing relational data.",
+  React: "Component-based interfaces built for responsive user experiences.",
+  "Node.js": "JavaScript runtime for server-side applications and APIs.",
+  "Express.js": "Lightweight framework for building REST APIs with Node.js.",
+  "Tailwind CSS": "Utility-first styling for fast, consistent UI development.",
+  MongoDB: "Document database for flexible application data.",
+  MySQL: "Relational database for structured data and queries.",
+  DSA: "Problem solving with data structures and algorithms.",
+  OOPS: "Object-oriented design principles for organized software.",
+  "REST APIs": "Designing and integrating resource-based web services.",
+  OS: "Operating system concepts including processes and memory.",
+  DBMS: "Database design, transactions, and data management.",
+  "Computer Networks": "Networking fundamentals and communication protocols.",
+  Git: "Version control for tracking and collaborating on code.",
+  GitHub: "Hosting code and collaborating through repositories.",
+  Postman: "Testing and exploring API requests and responses.",
+  "VS Code": "Everyday editor for writing and debugging code.",
+  "OpenAI API": "Integrating generative AI capabilities into applications.",
+  ChatGPT: "AI assistant for research, ideation, and development workflows.",
+  "GitHub Copilot": "AI-assisted coding and development workflows.",
+  Grok: "AI assistant for research and technical exploration.",
+  NotebookLM: "AI-powered research and source organization.",
+};
+
+const skills = skillGroups.flatMap((group) =>
+  group.skills.map((name) => ({
+    name,
+    category: group.title,
+    icon: skillIcons[name],
+    fallbackIcon: skillFallbackIcons[name] || name.slice(0, 2).toUpperCase(),
+    description: skillDescriptions[name],
+  })),
+);
+
 export default function Skills() {
   const [ref, visible] = useScrollAnimation<HTMLDivElement>();
+  const [selectedSkillName, setSelectedSkillName] = useState("React");
+  const selectedSkill = skills.find((skill) => skill.name === selectedSkillName) ?? skills[0];
 
   return (
     <section id="skills" className="section-padding bg-secondary/30">
@@ -88,51 +120,84 @@ export default function Skills() {
         </h2>
         <div className="w-16 h-1 bg-primary mx-auto rounded-full mb-12" />
 
-        <div className="neon-skills-panel">
+        <div className="neon-skills-panel tech-stack-panel">
           <div className="neon-skills-orb" aria-hidden="true" />
-          <div className="neon-skills-header">
-            <div className="neon-skills-heading-icon"><Code2 size={42} strokeWidth={2.4} /></div>
-            <div>
-              <h3>Technical Skills</h3>
-              <p>Languages, frameworks and tools I use</p>
+          <div className="skills-overview">
+            <p className="skills-overview-heading">Stack Overview</p>
+            <div className="skills-overview-grid">
+              {skillGroups.map((group, index) => (
+                <article
+                  className={`skills-overview-card ${visible ? "skills-overview-card-visible" : ""}`}
+                  key={group.title}
+                  style={{ transitionDelay: visible ? `${index * 80}ms` : "0ms" }}
+                >
+                  <h4>{group.title}</h4>
+                  <div className="skills-overview-tags">
+                    {group.skills.map((skill) => (
+                      <span className="skills-overview-tag" key={skill}>
+                        {skillIcons[skill] ? (
+                          <img src={skillIcons[skill]} alt="" loading="lazy" />
+                        ) : (
+                          <b>{skillFallbackIcons[skill] || skill.slice(0, 2).toUpperCase()}</b>
+                        )}
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
 
-          <div className="neon-skill-grid">
-            {skillGroups.map((group, index) => (
-              <article
-                key={group.title}
-                className={`neon-skill-group ${visible ? "neon-skill-group-visible" : ""}`}
-                style={{ transitionDelay: visible ? `${index * 90}ms` : "0ms" }}
-              >
-                <div className="neon-skill-category">
-                  <span className="neon-category-icon">{group.icon}</span>
-                  <div>
-                    <h4>{group.title}</h4>
-                    <p>{group.subtitle}</p>
-                  </div>
-                </div>
-                <div className="neon-skill-pills">
-                  {group.skills.map((skill) => (
-                    <span className="neon-skill-pill" key={skill}>
-                      {skillIcons[skill] ? (
-                        <img
-                          className="neon-tech-logo neon-tech-image"
-                          src={skillIcons[skill]}
-                          alt=""
-                          loading="lazy"
-                        />
-                      ) : (
-                        <b className="neon-tech-logo">
-                          {skillFallbackIcons[skill] || skill.slice(0, 2).toUpperCase()}
-                        </b>
-                      )}
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+          <div className="neon-skills-header">
+            <div className="neon-skills-heading-icon"><Code2 size={42} strokeWidth={2.4} /></div>
+            <div>
+              <h3>Explore in 3D</h3>
+              <p>Hover, tap, or focus a key to explore</p>
+            </div>
+          </div>
+
+          <div className="tech-stack-selection" aria-live="polite" aria-atomic="true">
+            <span className="tech-stack-selection-icon">
+              {selectedSkill.icon ? (
+                <img src={selectedSkill.icon} alt="" />
+              ) : (
+                selectedSkill.fallbackIcon
+              )}
+            </span>
+            <span>
+              <strong>{selectedSkill.name}</strong>
+              <small>{selectedSkill.description}</small>
+            </span>
+            <span className="tech-stack-selection-category">{selectedSkill.category}</span>
+          </div>
+
+          <div className="tech-keyboard-stage">
+            <div className="tech-keyboard-glow" aria-hidden="true" />
+            <div className="tech-keyboard">
+              <div className="tech-keyboard-grid">
+                {skills.map((skill, index) => (
+                  <button
+                    className={`tech-keycap ${selectedSkill.name === skill.name ? "tech-keycap-selected" : ""}`}
+                    key={skill.name}
+                    type="button"
+                    aria-label={`${skill.name}, ${skill.category}`}
+                    aria-pressed={selectedSkill.name === skill.name}
+                    title={skill.name}
+                    style={{ animationDelay: `${(index % 6) * 55}ms` }}
+                    onPointerEnter={() => setSelectedSkillName(skill.name)}
+                    onFocus={() => setSelectedSkillName(skill.name)}
+                    onClick={() => setSelectedSkillName(skill.name)}
+                  >
+                    {skill.icon ? (
+                      <img src={skill.icon} alt="" loading="lazy" />
+                    ) : (
+                      <span className="tech-keycap-fallback">{skill.fallbackIcon}</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
