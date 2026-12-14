@@ -201,6 +201,31 @@ export default function StackingGame() {
       const height = stage.clientHeight;
       if (!width || !height) return;
 
+      const game = gameRef.current;
+      let sceneTop = 0;
+      let sceneBottom = 520;
+      game.blocks.forEach((block, index) => {
+        const centerY = baseY - index * blockHeight - (block.x + block.z) * 0.35;
+        const verticalRadius = (block.width + block.depth) * 0.175;
+        sceneTop = Math.min(sceneTop, centerY - verticalRadius);
+        sceneBottom = Math.max(sceneBottom, centerY + verticalRadius + blockHeight);
+      });
+
+      if (game.status === "playing") {
+        const top = game.blocks[game.blocks.length - 1];
+        const fixedCoordinate = game.axis === "x" ? top.z : top.x;
+        const centerY = baseY - game.blocks.length * blockHeight;
+        const verticalRadius = (top.width + top.depth) * 0.175;
+        sceneTop = Math.min(
+          sceneTop,
+          centerY - (movementLimit + fixedCoordinate) * 0.35 - verticalRadius,
+        );
+        sceneBottom = Math.max(
+          sceneBottom,
+          centerY + (movementLimit - fixedCoordinate) * 0.35 + verticalRadius + blockHeight,
+        );
+      }
+
       const ratio = window.devicePixelRatio || 1;
       if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
         canvas.width = Math.round(width * ratio);
@@ -209,9 +234,10 @@ export default function StackingGame() {
 
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
-      const scale = Math.min(width / 760, height / 520);
+      const sceneHeight = sceneBottom - sceneTop;
+      const scale = Math.min(width / 760, height / sceneHeight);
       const offsetX = (width - scale * 760) / 2;
-      const offsetY = (height - scale * 520) / 2;
+      const offsetY = (height - scale * sceneHeight) / 2 - sceneTop * scale;
       context.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
 
       const shadow = context.createRadialGradient(380, 370, 18, 380, 370, 190);
@@ -220,7 +246,6 @@ export default function StackingGame() {
       context.fillStyle = shadow;
       context.fillRect(130, 180, 500, 300);
 
-      const game = gameRef.current;
       game.blocks.forEach((block, index) => drawBlock(context, block, index));
 
       if (game.status === "playing") {

@@ -1567,9 +1567,9 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   color: #eaf2ff;
   cursor: pointer;
-  transform: translateZ(0);
+  transform: translateZ(4px) translateY(-2px);
   transform-style: preserve-3d;
-  transition: transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1), background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition: transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1), background 220ms ease, box-shadow 240ms ease, border-color 220ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1601,19 +1601,28 @@
   pointer-events: none;
 }
 
-.tech-keycap:hover,
-.tech-keycap:focus-visible,
 .tech-keycap-selected {
+  border-color: rgba(117, 204, 255, 0.82);
+  background: linear-gradient(145deg, #31568e, #1a3261);
+  box-shadow:
+    0 7px 0 #0b1424,
+    0 10px 12px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(0, 151, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.tech-keycap:hover,
+.tech-keycap:focus-visible {
   z-index: 2;
   border-color: rgba(117, 204, 255, 0.82);
   background: linear-gradient(145deg, #31568e, #1a3261);
   box-shadow:
-    0 15px 0 #0b1424,
-    0 20px 20px rgba(0, 0, 0, 0.4),
+    0 3px 0 #0b1424,
+    0 6px 8px rgba(0, 0, 0, 0.38),
     0 0 22px rgba(0, 151, 255, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   outline: none;
-  transform: translateZ(15px) translateY(-3px);
+  transform: translateZ(0) translateY(2px);
 }
 
 .tech-keycap:focus-visible {
@@ -1640,6 +1649,7 @@
   position: relative;
   min-height: 290px;
   overflow: hidden;
+  transform-style: preserve-3d;
   padding: 28px 24px;
   border: 1px solid rgba(89, 117, 165, 0.24);
   border-radius: 16px;
@@ -1648,17 +1658,18 @@
   color: #f5f8ff;
   text-align: center;
   opacity: 0;
-  transform: translateY(24px) scale(0.98);
+  transform: perspective(1000px) translate3d(0, 32px, -36px) rotateX(7deg) scale(0.96);
+  transform-origin: center bottom;
   transition:
     opacity 650ms ease,
-    transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1),
-    border-color 220ms ease,
-    box-shadow 220ms ease;
+    transform 750ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease,
+    box-shadow 320ms ease;
 }
 
 .achievement-card-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0) scale(1);
 }
 
 .achievement-card::before {
@@ -1672,14 +1683,31 @@
   pointer-events: none;
 }
 
+.achievement-card::after {
+  position: absolute;
+  inset: -20% auto -20% -45%;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.12), transparent);
+  content: "";
+  opacity: 0;
+  transform: skewX(-18deg);
+  transition: transform 750ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 240ms ease;
+  pointer-events: none;
+}
+
 .achievement-card:hover {
-  transform: translateY(-7px);
+  transform: perspective(1000px) translate3d(0, -8px, 12px) rotateX(1deg) scale(1.015);
   border-color: rgba(96, 165, 250, 0.42);
-  box-shadow: 0 20px 42px rgba(2, 8, 23, 0.24), 0 0 24px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 24px 48px rgba(2, 8, 23, 0.32), 0 0 28px rgba(59, 130, 246, 0.13);
 }
 
 .achievement-card:hover::before {
   opacity: 1;
+}
+
+.achievement-card:hover::after {
+  opacity: 1;
+  transform: translateX(390%) skewX(-18deg);
 }
 
 .achievement-icon {
@@ -1697,7 +1725,7 @@
 }
 
 .achievement-card:hover .achievement-icon {
-  transform: translateY(-3px) scale(1.08);
+  transform: translateY(-4px) scale(1.08) rotate(-4deg);
   background: #192d4c;
   color: #69adff;
   box-shadow: 0 0 24px rgba(59, 130, 246, 0.22);
@@ -1727,8 +1755,19 @@
 @media (prefers-reduced-motion: reduce) {
   .achievement-card,
   .achievement-card::before,
+  .achievement-card::after,
   .achievement-icon {
     transition: none;
+  }
+
+  .achievement-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .achievement-card:hover,
+  .achievement-card:hover .achievement-icon {
+    transform: none;
   }
 }
 
@@ -2148,9 +2187,10 @@
   .tech-keyboard-stage { height: 330px; }
   .tech-keyboard { padding: 13px; border-radius: 20px; transform: rotateX(54deg) rotateZ(-35deg) scale(0.8); }
   .tech-keyboard-grid { gap: 6px; }
-  .tech-keycap { padding: 5px; border-radius: 9px; box-shadow: 0 5px 0 #0b1424, 0 7px 9px rgba(0, 0, 0, 0.34); }
+  .tech-keycap { padding: 5px; border-radius: 9px; box-shadow: 0 5px 0 #0b1424, 0 7px 9px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+  .tech-keycap-selected { box-shadow: 0 5px 0 #0b1424, 0 7px 9px rgba(0, 0, 0, 0.34), 0 0 15px rgba(0, 151, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
   .tech-keycap img, .tech-keycap-fallback { max-width: 30px; max-height: 30px; }
-  .tech-keycap:hover, .tech-keycap:focus-visible, .tech-keycap-selected { box-shadow: 0 10px 0 #0b1424, 0 14px 14px rgba(0, 0, 0, 0.4), 0 0 18px rgba(0, 151, 255, 0.4); }
+  .tech-keycap:hover, .tech-keycap:focus-visible { box-shadow: 0 2px 0 #0b1424, 0 5px 7px rgba(0, 0, 0, 0.38), 0 0 18px rgba(0, 151, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 }
 
 @media (max-width: 480px) {

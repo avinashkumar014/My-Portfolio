@@ -145,7 +145,8 @@ export default function Contact() {
                 href="https://github.com/avinashkumar014"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+                aria-label="GitHub"
+                className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-violet-400 hover:text-violet-300 hover:bg-violet-500/15 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <Github className="h-5 w-5" />
               </a>
@@ -155,7 +156,8 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/avinash-kumar-0a1795262/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+                aria-label="LinkedIn"
+                className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-[#0A66C2] hover:text-[#38A7FF] hover:bg-[#0A66C2]/15 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <Linkedin className="h-5 w-5" />
               </a>
@@ -166,7 +168,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+                className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-[#25D366] hover:text-[#4ADE80] hover:bg-[#25D366]/15 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <MessageCircle className="h-5 w-5" />
               </a>
